@@ -134,7 +134,6 @@ Required secrets:
 | `FAL_KEY` | Your fal.ai API key |
 | `META_ACCESS_TOKEN` | Your long-lived Instagram access token |
 | `IG_USER_ID` | Your Instagram user ID |
-| `OPENAI_API_KEY` | (Optional) For AI caption generation |
 
 4. Enable GitHub Actions: **Actions tab → Enable workflows**
 5. Test manually: **Actions → Generate Reel → Run workflow → Set mock_mode: true**
@@ -152,16 +151,14 @@ Required secrets:
    - `FAL_KEY`
    - `META_ACCESS_TOKEN`
    - `IG_USER_ID`
-   - `OPENAI_API_KEY` (optional)
    - `MOCK_MODE` = `false`
+   - `GITHUB_TOKEN` (classic token with `repo` and `workflow`, used by the Run button)
+   - `GITHUB_REPO` = `nar0ttamm/naromesh`
 4. Click **Deploy**.
 5. After deployment, open your Vercel URL → you should see the login page.
 6. Log in with your `ADMIN_PASSWORD`.
 
-> **Note on Vercel timeout**: The "Run Pipeline Manually" button in the dashboard
-> calls `/api/run/manual` which runs the pipeline in-process. Vercel Hobby plan has
-> a 10-second timeout. Use GitHub Actions (workflow_dispatch) for full pipeline runs.
-> The "Run Pipeline" button is useful for quick testing with MOCK_MODE=true.
+> The Run button does not render video on Vercel. It asks GitHub Actions to run the pipeline.
 
 ---
 

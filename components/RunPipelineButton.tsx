@@ -22,7 +22,7 @@ export default function RunPipelineButton({ variant = "button" }: Props) {
       const data = await res.json();
 
       if (res.ok) {
-        setResult(data.result?.message ?? "Pipeline started successfully.");
+        setResult(data.message ?? "Pipeline started. Check GitHub Actions for progress.");
       } else {
         setResult(`Error: ${data.error}`);
       }

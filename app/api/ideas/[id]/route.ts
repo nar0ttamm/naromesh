@@ -19,6 +19,8 @@ const UpdateIdeaSchema = z.object({
     .max(8)
     .optional(),
   scheduled_at: z.string().datetime().optional(),
+  caption: z.string().min(1).max(2200).nullable().optional(),
+  hashtags: z.array(z.string().min(1)).max(30).nullable().optional(),
   status: z
     .enum([
       "pending", "processing", "clips_generated",

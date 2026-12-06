@@ -27,33 +27,3 @@ export function buildScenePrompt(
 export function buildNegativePrompt(model: ModelProfile): string {
   return model.negative_prompt?.trim() ?? "";
 }
-
-// Generate a simple caption without OpenAI
-export function buildFallbackCaption(title: string, script: string): string {
-  const firstLine = script.split(/\r?\n/)[0]?.trim() ?? title;
-  const trimmed =
-    firstLine.length > 120 ? firstLine.slice(0, 117) + "..." : firstLine;
-  return trimmed;
-}
-
-// Generate basic hashtags from the title when OpenAI is unavailable
-export function buildFallbackHashtags(title: string): string[] {
-  const words = title
-    .toLowerCase()
-    .replace(/[^a-z0-9 ]/g, "")
-    .split(/\s+/)
-    .filter((w) => w.length > 2);
-
-  const base = [
-    "#reels",
-    "#instagramreels",
-    "#viral",
-    "#trending",
-    "#explore",
-    "#shortsvideo",
-    "#contentcreator"
-  ];
-
-  const custom = words.slice(0, 5).map((w) => `#${w}`);
-  return [...new Set([...base, ...custom])].slice(0, 15);
-}

@@ -18,12 +18,12 @@ export async function fetchNextIdea(): Promise<VideoIdea | null> {
     return null;
   }
 
-  // Pick the earliest scheduled pending idea
+  // Pick the earliest pending idea whose time has arrived
   const { data, error } = await supabaseAdmin
     .from("video_ideas")
     .select("*")
     .eq("status", "pending")
-    .not("scheduled_at", "is", null)
+    .lte("scheduled_at", new Date().toISOString())
     .order("scheduled_at", { ascending: true })
     .limit(1)
     .single();

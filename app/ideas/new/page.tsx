@@ -12,7 +12,7 @@ export default async function NewIdeaPage() {
         <div>
           <h1 className="text-xl sm:text-2xl font-bold text-gray-900">New reel</h1>
           <p className="text-sm text-gray-500 mt-0.5">
-            Title, script, five to eight scenes, and when it should run.
+            Paste the ChatGPT brief. The form fills itself, and Save queues the reel.
           </p>
         </div>
         <IdeaForm />

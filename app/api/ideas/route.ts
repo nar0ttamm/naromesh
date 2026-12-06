@@ -20,7 +20,9 @@ const CreateIdeaSchema = z.object({
     .array(SceneSchema)
     .min(5, "Minimum 5 scenes required")
     .max(8, "Maximum 8 scenes allowed"),
-  scheduled_at: z.string().datetime({ message: "Invalid ISO date" })
+  scheduled_at: z.string().datetime({ message: "Invalid ISO date" }),
+  caption: z.string().min(1).max(2200).optional(),
+  hashtags: z.array(z.string().min(1)).max(30).optional()
 });
 
 // ---- GET /api/ideas ---------------------------------------------------

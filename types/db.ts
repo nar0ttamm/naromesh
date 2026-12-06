@@ -72,6 +72,8 @@ export interface CreateIdeaPayload {
   full_script: string;
   scene_breakdown: SceneItem[];
   scheduled_at: string;
+  caption?: string | null;
+  hashtags?: string[] | null;
 }
 
 export interface UpdateIdeaPayload {
